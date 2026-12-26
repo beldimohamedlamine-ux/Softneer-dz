@@ -107,7 +107,7 @@ export const AR_TRANSLATIONS = {
   "Mentions légales": "البيانات القانونية",
   "Politique de confidentialité": "سياسة الخصوصية",
   "Direction Technique": "الإدارة التقنية",
-  "beldimohamedlamine@gmail.com": "beldimohamedlamine@gmail.com",
+  "beldimohamedlamine@outlook.com": "beldimohamedlamine@outlook.com",
   "WhatsApp Direct": "واتساب مباشر",
   "&copy; 2026 Softneer — Software & Network Solutions. Tous droits réservés.": "© 2026 Softneer — حلول البرمجيات والشبكات. جميع الحقوق محفوظة.",
   "Architecture Web & ERP · Algérie": "هندسة الويب و ERP · الجزائر",

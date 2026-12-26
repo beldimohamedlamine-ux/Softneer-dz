@@ -1279,7 +1279,7 @@ if (qualificationForm) {
     const encodedText = encodeURIComponent(fallbackText);
     const subject = encodeURIComponent(`[Softneer] Message de ${clientName}`);
     if (briefWhatsappLink) briefWhatsappLink.href = `https://wa.me/213777461928?text=${encodedText}`;
-    if (briefMailtoLink) briefMailtoLink.href = `mailto:beldimohamedlamine@gmail.com?subject=${subject}&body=${encodedText}`;
+    if (briefMailtoLink) briefMailtoLink.href = `mailto:beldimohamedlamine@outlook.com?subject=${subject}&body=${encodedText}`;
 
     if (submitBtn) submitBtn.disabled = true;
     briefResult.hidden = false;

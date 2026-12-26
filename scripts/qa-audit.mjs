@@ -181,7 +181,7 @@ for (const page of htmlPages) {
 
 // 5. Verify owner's contact details remain intact & SEO files exist
 record(
-  contents['contact.html'].includes('beldimohamedlamine@gmail.com') &&
+  contents['contact.html'].includes('beldimohamedlamine@outlook.com') &&
     contents['contact.html'].includes('+213 777 46 19 28'),
   'Owner contact info preserved on contact.html'
 );
