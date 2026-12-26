@@ -511,7 +511,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
       <div class="footer-grid">
         <div class="footer-card-col">
           <a href="../../contact.html" class="footer-biz-card" aria-label="Carte de visite Softneer — Contacter BELDI Mohamed Lamine">
-            <img src="../../public/assets/images/Carte%20visite%20SOFTNEER/Carte%20Visite%20SOFTNEER%20%28verso%29.jpeg" alt="Carte de visite Softneer — BELDI Mohamed Lamine, Software Engineer, +213 777 46 19 28" width="1200" height="650" decoding="async">
+            <img src="../../public/assets/images/Carte%20visite%20SOFTNEER/Carte%20Visite%20SOFTNEER%20back.jpeg" alt="Carte de visite Softneer — BELDI Mohamed Lamine, Software Engineer, +213 777 46 19 28" width="1200" height="650" decoding="async">
           </a>
         </div>
 
