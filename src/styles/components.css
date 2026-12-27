@@ -5386,33 +5386,6 @@ html[dir="rtl"] .softneer-chat-panel {
   }
 }
 
-.softneer-chat-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--white);
-  flex-shrink: 0;
-}
-
-.softneer-chat-chip {
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-subtle);
-  color: var(--text-heading);
-  font-size: 0.75rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.softneer-chat-chip:hover {
-  border-color: var(--accent-600);
-  background: var(--accent-50);
-}
-
 .softneer-chat-form {
   display: flex;
   align-items: flex-end;

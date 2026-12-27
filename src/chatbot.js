@@ -23,15 +23,8 @@ const UI_TEXT = {
     resetLabel: 'Nouvelle conversation',
     closeLabel: 'Fermer l’assistant',
     sendLabel: 'Envoyer',
-    placeholder: 'Posez votre question sur HRM+, Nexére, Sites Web…',
-    welcome: 'Bonjour ! Je suis l’assistant Softneer. Posez-moi vos questions sur **HRM+**, **Nexére ERP**, nos **Sites Web** ou le **déploiement**.',
-    sourcesLabel: 'Sources :',
-    chips: [
-      { label: 'HRM+ & Paie', query: 'Parle-moi de HRM+, la paie algérienne et la biométrie ZKTeco.' },
-      { label: 'Nexére ERP', query: 'C’est quoi Nexére ERP et la passerelle avec HRM+ ?' },
-      { label: 'Sites Web', query: 'Quels types de sites web créez-vous chez Softneer ?' },
-      { label: 'Tarifs & Contact', query: 'Comment demander un devis ou contacter Softneer ?' }
-    ]
+    welcome: 'Salut ! 👋 Une question ? Je suis l\'IA de Softneer.',
+    sourcesLabel: 'Sources :'
   },
   en: {
     title: 'Softneer Assistant',
@@ -40,15 +33,8 @@ const UI_TEXT = {
     resetLabel: 'New conversation',
     closeLabel: 'Close assistant',
     sendLabel: 'Send',
-    placeholder: 'Ask about HRM+, Nexére ERP, Websites…',
-    welcome: 'Hello! I am the Softneer assistant. Ask me anything about **HRM+**, **Nexére ERP**, **Custom Websites**, or **deployment**.',
-    sourcesLabel: 'Sources:',
-    chips: [
-      { label: 'HRM+ & Payroll', query: 'Tell me about HRM+, Algerian payroll, and ZKTeco biometrics.' },
-      { label: 'Nexére ERP', query: 'What is Nexére ERP and how does it connect with HRM+?' },
-      { label: 'Websites', query: 'What types of websites does Softneer build?' },
-      { label: 'Pricing & Contact', query: 'How can I request a quote or contact Softneer?' }
-    ]
+    welcome: 'Hi! 👋 Have a question? I\'m Softneer\'s AI.',
+    sourcesLabel: 'Sources:'
   },
   ar: {
     title: 'مساعد Softneer',
@@ -57,15 +43,8 @@ const UI_TEXT = {
     resetLabel: 'محادثة جديدة',
     closeLabel: 'إغلاق المساعد',
     sendLabel: 'إرسال',
-    placeholder: 'اطرح سؤالك حول HRM+، Nexére، المواقع الإلكترونية…',
-    welcome: 'مرحباً! أنا مساعد Softneer. يمكنك سؤالي حول **HRM+**، **Nexére ERP**، **المواقع الإلكترونية** أو **النشر والاستضافة**.',
-    sourcesLabel: 'المصادر:',
-    chips: [
-      { label: 'HRM+ والأجور', query: 'حدثني عن HRM+ والأجور الجزائرية وربط ZKTeco.' },
-      { label: 'Nexére ERP', query: 'ما هو Nexére ERP وكيف يرتبط مع HRM+؟' },
-      { label: 'المواقع الإلكترونية', query: 'ما هي أنواع المواقع التي تطورها Softneer؟' },
-      { label: 'الأسعار والتواصل', query: 'كيف أطلب عرض سعر أو أتواصل مع Softneer؟' }
-    ]
+    welcome: 'مرحباً! 👋 لديك سؤال؟ أنا الذكاء الاصطناعي لـ Softneer.',
+    sourcesLabel: 'المصادر:'
   }
 };
 
@@ -228,9 +207,6 @@ export function initChatbot() {
   const messagesEl = document.createElement('div');
   messagesEl.className = 'softneer-chat-messages';
 
-  const chipsEl = document.createElement('div');
-  chipsEl.className = 'softneer-chat-chips';
-
   const form = document.createElement('form');
   form.className = 'softneer-chat-form';
   const input = document.createElement('textarea');
@@ -243,7 +219,7 @@ export function initChatbot() {
   sendBtn.innerHTML = SEND_SVG;
   form.append(input, sendBtn);
 
-  panel.append(header, messagesEl, chipsEl, form);
+  panel.append(header, messagesEl, form);
   root.append(panel, launcher);
   document.body.appendChild(root);
 
@@ -296,17 +272,7 @@ export function initChatbot() {
     resetBtn.setAttribute('title', copy.resetLabel);
     closeBtn.setAttribute('aria-label', copy.closeLabel);
     sendBtn.setAttribute('aria-label', copy.sendLabel);
-    input.placeholder = copy.placeholder;
-
-    chipsEl.innerHTML = '';
-    for (const chip of copy.chips) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'softneer-chat-chip';
-      btn.textContent = chip.label;
-      btn.addEventListener('click', () => sendMessage(chip.query));
-      chipsEl.appendChild(btn);
-    }
+    input.setAttribute('aria-label', copy.sendLabel);
     renderAllMessages();
   };
 
