@@ -5,7 +5,7 @@ import { getLanguage } from './i18n/engine.js';
  * IMPORTANT : Ne jamais placer de clé API IA ici. La clé GEMINI_API_KEY reste uniquement
  * dans les secrets chiffrés Cloudflare (`npx wrangler secret put GEMINI_API_KEY`).
  */
-export const CHAT_API_URL = '';
+export const CHAT_API_URL = 'https://softneer-chat.softneer-dz.workers.dev/chat';
 
 const STORAGE_KEY = 'softneer_chat_v1';
 const MAX_HISTORY = 20;

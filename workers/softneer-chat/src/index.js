@@ -24,6 +24,7 @@ Retourne STRICTEMENT un objet JSON valide avec deux clés :
 function isAllowedOrigin(origin) {
   if (!origin) return false;
   if (origin === 'https://beldimohamedlamine-ux.github.io') return true;
+  if (origin === 'https://app.softneer-dz.workers.dev') return true;
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true;
   return false;
 }
