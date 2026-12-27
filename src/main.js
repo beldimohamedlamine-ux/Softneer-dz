@@ -1,8 +1,10 @@
 import { PROJECTS } from './data/projects.js';
 import { initI18n, t } from './i18n/engine.js';
+import { initChatbot } from './chatbot.js';
 
 document.documentElement.classList.add('js-ready');
 initI18n();
+initChatbot();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ROOT_PREFIX = document.body?.dataset?.rootPrefix || '.';
