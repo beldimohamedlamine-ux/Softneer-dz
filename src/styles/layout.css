@@ -794,6 +794,15 @@ details[open] > summary .mobile-nav-chevron {
   }
 }
 
+@media (min-width: 1280px) {
+  .hero-presentation-band {
+    min-height: clamp(34rem, 72vh, 46rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 .hero-bg-media {
   position: absolute;
   inset: 0;

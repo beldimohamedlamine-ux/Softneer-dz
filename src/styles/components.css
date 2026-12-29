@@ -3338,6 +3338,19 @@
   }
 }
 
+@media (min-width: 1440px) {
+  .solutions-deck-stage {
+    --deck-active-w: 58rem;
+    --deck-active-h: 19rem;
+    --deck-side-w: 5.25rem;
+    --deck-far-w: 3.5rem;
+    --deck-gap: 0.75rem;
+    --deck-copy-w: 22.5rem;
+    --deck-media-w: 32rem;
+    height: 20.5rem;
+  }
+}
+
 .deck-card {
   position: relative;
   z-index: 1;

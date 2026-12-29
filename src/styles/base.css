@@ -16,7 +16,7 @@ html {
 
 @media (min-width: 1440px) {
   html {
-    font-size: clamp(16.5px, 0.52vw + 9px, 20.5px);
+    font-size: clamp(16.5px, 0.65vw + 7.5px, 21px);
   }
 }
 
