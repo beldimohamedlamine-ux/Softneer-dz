@@ -160,11 +160,6 @@ async function handleLeadsPost(request, env) {
     return jsonResponse({ ok: false, error: 'Format JSON invalide.' }, 400);
   }
 
-  // Honeypot anti-spam check
-  if (typeof body?.website_url === 'string' && body.website_url.trim().length > 0) {
-    return jsonResponse({ ok: true, id: 'accepted' }, 200);
-  }
-
   // Canonical Turnstile Siteverify
   const turnstileOk = await verifyTurnstile(body?.turnstileToken, clientIp, env);
   if (!turnstileOk) {

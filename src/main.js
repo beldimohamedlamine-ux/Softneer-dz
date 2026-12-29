@@ -1209,7 +1209,6 @@ if (qualificationForm) {
   const emailInput = document.getElementById('client-email');
   const phoneInput = document.getElementById('client-phone');
   const descInput = document.getElementById('client-description');
-  const honeypotInput = document.getElementById('website-url');
 
   const setError = (input, errorId, message) => {
     const errEl = document.getElementById(errorId);
@@ -1342,7 +1341,6 @@ if (qualificationForm) {
           email: emailVal,
           phone: phoneVal,
           description: messageText,
-          website_url: honeypotInput?.value || '',
           turnstileToken
         })
       });
