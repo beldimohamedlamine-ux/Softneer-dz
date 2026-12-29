@@ -20,5 +20,3 @@ Site web vitrine corporate et catalogue de solutions logicielles de **Softneer**
 npm run audit
 ```
 Exécute le script `scripts/qa-audit.mjs` (vérification des chemins médias `./public/assets/`, ancres internes, attributs d'accessibilité et absence de contenu factice).
-
-
