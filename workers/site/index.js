@@ -77,21 +77,22 @@ async function verifyTurnstile(token, clientIp, env) {
   }
 
   try {
+    const payload = { secret, response: token };
+    if (clientIp) payload.remoteip = clientIp;
+
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(10_000),
-      body: new URLSearchParams({
-        secret,
-        response: token,
-        remoteip: clientIp
-      })
+      body: JSON.stringify(payload)
     });
     if (!res.ok) {
+      const errBody = (await res.text().catch(() => '')).slice(0, 300);
       console.warn(JSON.stringify({
         event: 'turnstile_rejected',
         reason: 'siteverify_http_error',
-        status: res.status
+        status: res.status,
+        body: errBody
       }));
       return false;
     }
