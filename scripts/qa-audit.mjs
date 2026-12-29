@@ -134,6 +134,7 @@ for (const page of htmlPages) {
       /<meta property="og:title"/.test(html) &&
       /<meta property="og:description"/.test(html) &&
       /<meta property="og:image" content="https:\/\/softneer-dz\.com\/public\/assets\/[^"]+"/.test(html) &&
+      /<meta property="og:image:secure_url" content="https:\/\/softneer-dz\.com\/public\/assets\/[^"]+"/.test(html) &&
       /<meta property="og:image:width" content="1200"/.test(html) &&
       /<meta property="og:image:height" content="630"/.test(html) &&
       /<meta property="og:image:alt"/.test(html) &&
