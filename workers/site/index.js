@@ -51,6 +51,7 @@ function escapeHtml(str) {
 }
 
 async function verifyTurnstile(token, clientIp, env) {
+  const secret = String(env.TURNSTILE_SECRET || '').trim();
   const expectedHostnames = new Set(
     String(env.TURNSTILE_HOSTNAMES || '')
       .split(',')
@@ -62,9 +63,16 @@ async function verifyTurnstile(token, clientIp, env) {
     typeof token !== 'string' ||
     token.length === 0 ||
     token.length > 2048 ||
-    !env.TURNSTILE_SECRET ||
+    !secret ||
     expectedHostnames.size === 0
   ) {
+    console.warn(JSON.stringify({
+      event: 'turnstile_rejected',
+      reason: 'missing_precondition',
+      hasToken: typeof token === 'string' && token.length > 0,
+      hasSecret: Boolean(secret),
+      hostnamesCount: expectedHostnames.size
+    }));
     return false;
   }
 
@@ -74,19 +82,42 @@ async function verifyTurnstile(token, clientIp, env) {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       signal: AbortSignal.timeout(10_000),
       body: new URLSearchParams({
-        secret: env.TURNSTILE_SECRET,
+        secret,
         response: token,
         remoteip: clientIp
       })
     });
-    if (!res.ok) return false;
+    if (!res.ok) {
+      console.warn(JSON.stringify({
+        event: 'turnstile_rejected',
+        reason: 'siteverify_http_error',
+        status: res.status
+      }));
+      return false;
+    }
     const result = await res.json();
-    return Boolean(
+    const ok = Boolean(
       result?.success === true &&
       result?.action === 'contact' &&
       expectedHostnames.has(result?.hostname)
     );
-  } catch {
+    if (!ok) {
+      console.warn(JSON.stringify({
+        event: 'turnstile_rejected',
+        reason: 'verification_failed',
+        success: Boolean(result?.success),
+        action: result?.action || null,
+        hostname: result?.hostname || null,
+        errorCodes: Array.isArray(result?.['error-codes']) ? result['error-codes'] : []
+      }));
+    }
+    return ok;
+  } catch (err) {
+    console.warn(JSON.stringify({
+      event: 'turnstile_rejected',
+      reason: 'siteverify_exception',
+      message: err?.message || String(err)
+    }));
     return false;
   }
 }
@@ -210,7 +241,11 @@ async function handleLeadsPost(request, env) {
       text,
       html
     });
-  } catch {
+  } catch (err) {
+    console.error(JSON.stringify({
+      event: 'email_send_failed',
+      message: err?.message || String(err)
+    }));
     return jsonResponse(
       { ok: false, error: 'Erreur lors de l’envoi de l’email.' },
       502

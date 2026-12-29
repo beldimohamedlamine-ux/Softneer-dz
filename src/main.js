@@ -1190,6 +1190,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
    9. Contact Page — Pre-fill, Validation & POST /api/leads
    -------------------------------------------------------------------------- */
 const briefResult = document.getElementById('brief-result');
+const briefResultTitle = document.getElementById('brief-result-title');
 const briefWhatsappLink = document.getElementById('brief-whatsapp-link');
 const briefMailtoLink = document.getElementById('brief-mailto-link');
 const leadApiStatus = document.getElementById('lead-api-status');
@@ -1324,6 +1325,7 @@ if (qualificationForm) {
 
     if (submitBtn) submitBtn.disabled = true;
     briefResult.hidden = false;
+    if (briefResultTitle) briefResultTitle.textContent = t('Envoi en cours...');
     if (leadApiStatus) {
       leadApiStatus.hidden = false;
       leadApiStatus.className = 'lead-api-status';
@@ -1346,6 +1348,7 @@ if (qualificationForm) {
       });
       const data = await resp.json();
       if (resp.ok && data.ok) {
+        if (briefResultTitle) briefResultTitle.textContent = t('Message envoyé.');
         leadApiStatus.className = 'lead-api-status lead-api-status--ok';
         leadApiStatus.textContent = t(
           'Votre message a bien été enregistré (réf. {id}). Nous vous répondrons rapidement.',
@@ -1358,6 +1361,7 @@ if (qualificationForm) {
         throw err;
       }
     } catch (err) {
+      if (briefResultTitle) briefResultTitle.textContent = t('Envoi non finalisé.');
       leadApiStatus.className = 'lead-api-status lead-api-status--warn';
       leadApiStatus.textContent = err?.isApiError
         ? err.message
