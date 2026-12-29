@@ -1230,6 +1230,28 @@ if (qualificationForm) {
     el?.addEventListener('input', () => setError(el, errId, ''));
   });
 
+  const turnstileEl = document.getElementById('contact-turnstile');
+  let turnstileWidgetId = null;
+  if (turnstileEl && turnstileEl.dataset.sitekey) {
+    const renderTurnstile = () => {
+      if (window.turnstile && turnstileWidgetId === null) {
+        turnstileWidgetId = window.turnstile.render(turnstileEl, {
+          sitekey: turnstileEl.dataset.sitekey,
+          action: 'contact',
+          theme: 'light'
+        });
+        return true;
+      }
+      return false;
+    };
+    if (!renderTurnstile()) {
+      const tsTimer = window.setInterval(() => {
+        if (renderTurnstile()) window.clearInterval(tsTimer);
+      }, 200);
+      window.setTimeout(() => window.clearInterval(tsTimer), 15000);
+    }
+  }
+
   qualificationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     let firstInvalid = null;
@@ -1284,7 +1306,21 @@ if (qualificationForm) {
     const encodedText = encodeURIComponent(fallbackText);
     const subject = encodeURIComponent(`[Softneer] Message de ${clientName}`);
     if (briefWhatsappLink) briefWhatsappLink.href = `https://wa.me/213777461928?text=${encodedText}`;
-    if (briefMailtoLink) briefMailtoLink.href = `mailto:beldimohamedlamine@outlook.com?subject=${subject}&body=${encodedText}`;
+    if (briefMailtoLink) briefMailtoLink.href = `mailto:info@softneer-dz.com?subject=${subject}&body=${encodedText}`;
+
+    let turnstileToken = '';
+    if (turnstileWidgetId !== null && window.turnstile) {
+      turnstileToken = window.turnstile.getResponse(turnstileWidgetId) || '';
+      if (!turnstileToken) {
+        briefResult.hidden = false;
+        if (leadApiStatus) {
+          leadApiStatus.hidden = false;
+          leadApiStatus.className = 'lead-api-status lead-api-status--warn';
+          leadApiStatus.textContent = t('Veuillez compléter la vérification de sécurité.');
+        }
+        return;
+      }
+    }
 
     if (submitBtn) submitBtn.disabled = true;
     briefResult.hidden = false;
@@ -1304,7 +1340,8 @@ if (qualificationForm) {
           email: emailVal,
           phone: phoneVal,
           description: messageText,
-          website_url: honeypotInput?.value || ''
+          website_url: honeypotInput?.value || '',
+          turnstileToken
         })
       });
       const data = await resp.json();
@@ -1316,13 +1353,20 @@ if (qualificationForm) {
         );
         qualificationForm.reset();
       } else {
-        throw new Error(data.error || t('Erreur serveur'));
+        const err = new Error(data.error || t('Erreur serveur'));
+        err.isApiError = resp.status === 403 || resp.status === 422 || resp.status === 429;
+        throw err;
       }
-    } catch {
+    } catch (err) {
       leadApiStatus.className = 'lead-api-status lead-api-status--warn';
-      leadApiStatus.textContent = t('Mode statique détecté : envoyez directement votre message via WhatsApp ou Email ci-dessous.');
+      leadApiStatus.textContent = err?.isApiError
+        ? err.message
+        : t('Mode statique détecté : envoyez directement votre message via WhatsApp ou Email ci-dessous.');
     } finally {
       if (submitBtn) submitBtn.disabled = false;
+      if (turnstileWidgetId !== null && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetId);
+      }
     }
 
     briefResult.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });

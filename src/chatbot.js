@@ -94,9 +94,9 @@ function localKnowledgeReply(query, lang) {
 
   if (/(héberg|host|on-premise|cloud|sécurit|tarif|prix|devis|délai|contact|whatsapp|email|tel|سعر|تواصل|استضافة)/i.test(q)) {
     const replies = {
-      fr: 'Nos logiciels se déploient **On-Premise** (serveur local) ou sur **Cloud dédié isolé**. Les tarifs sont établis sur devis sous **24 à 48h ouvrées**.\n\n- **Téléphone / WhatsApp** : +213 777 46 19 28\n- **Email** : beldimohamedlamine@outlook.com',
-      en: 'Our software deploys **On-Premise** (local server) or on an **isolated dedicated Cloud**. Quotes are delivered within **24–48 business hours**.\n\n- **Phone / WhatsApp**: +213 777 46 19 28\n- **Email**: beldimohamedlamine@outlook.com',
-      ar: 'تُنشر برامجنا محلياً (**On-Premise**) أو على **سحابة مخصصة معزولة**. يتم تحديد الأسعار عبر عرض سعر خلال **24 إلى 48 ساعة عمل**.\n\n- **الهاتف / واتساب**: +213 777 46 19 28\n- **البريد الإلكتروني**: beldimohamedlamine@outlook.com'
+      fr: 'Nos logiciels se déploient **On-Premise** (serveur local) ou sur **Cloud dédié isolé**. Les tarifs sont établis sur devis sous **24 à 48h ouvrées**.\n\n- **Téléphone / WhatsApp** : +213 777 46 19 28\n- **Email** : info@softneer-dz.com',
+      en: 'Our software deploys **On-Premise** (local server) or on an **isolated dedicated Cloud**. Quotes are delivered within **24–48 business hours**.\n\n- **Phone / WhatsApp**: +213 777 46 19 28\n- **Email**: info@softneer-dz.com',
+      ar: 'تُنشر برامجنا محلياً (**On-Premise**) أو على **سحابة مخصصة معزولة**. يتم تحديد الأسعار عبر عرض سعر خلال **24 إلى 48 ساعة عمل**.\n\n- **الهاتف / واتساب**: +213 777 46 19 28\n- **البريد الإلكتروني**: info@softneer-dz.com'
     };
     return {
       reply: replies[lang] || replies.fr,
@@ -108,9 +108,9 @@ function localKnowledgeReply(query, lang) {
   }
 
   const fallback = {
-    fr: 'Je peux vous renseigner sur **HRM+** (RH, paie algérienne, biométrie ZKTeco), **Nexére ERP** (Coming Soon), nos **Sites Web sur mesure** ou nos modalités de **déploiement et devis**.\n\nPour un échange direct : **+213 777 46 19 28** ou **beldimohamedlamine@outlook.com**.',
-    en: 'I can help with **HRM+** (HR, Algerian payroll, ZKTeco), **Nexére ERP** (Coming Soon), **Custom Websites**, or **deployment & quotes**.\n\nDirect contact: **+213 777 46 19 28** or **beldimohamedlamine@outlook.com**.',
-    ar: 'يمكنني مساعدتك بخصوص **HRM+** (الموارد البشرية والأجور وZKTeco)، **Nexére ERP** (قريباً)، **المواقع الإلكترونية** أو **النشر وعروض الأسعار**.\n\nللتواصل المباشر: **+213 777 46 19 28** أو **beldimohamedlamine@outlook.com**.'
+    fr: 'Je peux vous renseigner sur **HRM+** (RH, paie algérienne, biométrie ZKTeco), **Nexére ERP** (Coming Soon), nos **Sites Web sur mesure** ou nos modalités de **déploiement et devis**.\n\nPour un échange direct : **+213 777 46 19 28** ou **info@softneer-dz.com**.',
+    en: 'I can help with **HRM+** (HR, Algerian payroll, ZKTeco), **Nexére ERP** (Coming Soon), **Custom Websites**, or **deployment & quotes**.\n\nDirect contact: **+213 777 46 19 28** or **info@softneer-dz.com**.',
+    ar: 'يمكنني مساعدتك بخصوص **HRM+** (الموارد البشرية والأجور وZKTeco)، **Nexére ERP** (قريباً)، **المواقع الإلكترونية** أو **النشر وعروض الأسعار**.\n\nللتواصل المباشر: **+213 777 46 19 28** أو **info@softneer-dz.com**.'
   };
   return {
     reply: fallback[lang] || fallback.fr,

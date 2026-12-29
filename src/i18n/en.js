@@ -107,7 +107,7 @@ export const EN_TRANSLATIONS = {
   "Mentions légales": "Legal Notice",
   "Politique de confidentialité": "Privacy Policy",
   "Direction Technique": "Technical Leadership",
-  "beldimohamedlamine@outlook.com": "beldimohamedlamine@outlook.com",
+  "info@softneer-dz.com": "info@softneer-dz.com",
   "WhatsApp Direct": "Direct WhatsApp",
   "&copy; 2026 Softneer — Software & Network Solutions. Tous droits réservés.": "© 2026 Softneer — Software & Network Solutions. All rights reserved.",
   "Architecture Web & ERP · Algérie": "Web & ERP Architecture · Algeria",

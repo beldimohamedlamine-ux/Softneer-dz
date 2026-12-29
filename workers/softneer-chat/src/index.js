@@ -15,7 +15,7 @@ Base de connaissances Softneer :
 2. Nexére ERP (En développement / Coming Soon) : suite ERP modulaire unifiée pour PME et industrie en dinar algérien (DZD), 7 pôles natifs (Finance DZD, Inventaire & Alertes, Ventes & Achats, Assurance Qualité, Maintenance GMAO, HRM+ intégré nativement, Rapports Consolidés). Passerelle native : démarrer avec HRM+ aujourd'hui permet de migrer vers Nexére sans perte de données.
 3. Sites Web Sur Mesure : 4 catégories (One-Page / Landing Page 1-2 sem., Vitrine / Catalogue / Corporate 2-4 sem., E-commerce / Réservation 4-8 sem., Portail Multilingue FR/EN/AR / Simulateur Métier 4-6 sem.). Références : PMQ Services, CAB.EX Algeria, AHF Consulting.
 4. Déploiement & FAQ : On-Premise (serveur local entreprise) ou Cloud dédié isolé avec sauvegardes automatisées. Reprise de fichiers Excel/anciennes bases incluse. Tarifs sur devis après cadrage (réponse sous 24 à 48h ouvrées).
-5. Contact direct : Email beldimohamedlamine@outlook.com | Téléphone & WhatsApp +213 777 46 19 28.
+5. Contact direct : Email info@softneer-dz.com | Téléphone & WhatsApp +213 777 46 19 28.
 
 Retourne STRICTEMENT un objet JSON valide avec deux clés :
 - "reply": ta réponse formatée (tu peux utiliser **gras** et des sauts de ligne).
