@@ -233,7 +233,7 @@ async function handleLeadsPost(request, env) {
   try {
     await env.EMAIL.send({
       from: {
-        email: env.LEAD_FROM_EMAIL || 'noreply@softneer-dz.com',
+        email: env.LEAD_FROM_EMAIL || 'contact@softneer-dz.com',
         name: 'Softneer Contact'
       },
       to: env.LEAD_TO_EMAIL || 'info@softneer-dz.com',
