@@ -23,27 +23,60 @@ Retourne STRICTEMENT un objet JSON valide avec deux clés :
 
 function isAllowedOrigin(origin) {
   if (!origin) return false;
-  if (origin === 'https://beldimohamedlamine-ux.github.io') return true;
-  if (origin === 'https://app.softneer-dz.workers.dev') return true;
+  if (origin === 'https://softneer-dz.com') return true;
+  if (origin === 'https://www.softneer-dz.com') return true;
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true;
   return false;
 }
 
 function corsHeaders(origin) {
-  return {
-    'Access-Control-Allow-Origin': isAllowedOrigin(origin) ? origin : 'https://beldimohamedlamine-ux.github.io',
+  const headers = {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin'
   };
+  if (isAllowedOrigin(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+  return headers;
 }
 
-function jsonResponse(data, status, origin) {
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Cache-Control': 'no-store'
+};
+
+// Lightweight per-isolate rate limiter (pair with Cloudflare WAF Rate Limiting rule for global enforcement)
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 20;
+const rateLimitMap = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const key = ip || 'unknown';
+  const entry = rateLimitMap.get(key);
+  if (!entry || now - entry.windowStart >= RATE_LIMIT_WINDOW_MS) {
+    rateLimitMap.set(key, { windowStart: now, count: 1 });
+    if (rateLimitMap.size > 500) {
+      for (const [k, v] of rateLimitMap) {
+        if (now - v.windowStart >= RATE_LIMIT_WINDOW_MS) rateLimitMap.delete(k);
+      }
+    }
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT_MAX;
+}
+
+function jsonResponse(data, status, origin, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      ...corsHeaders(origin)
+      ...SECURITY_HEADERS,
+      ...corsHeaders(origin),
+      ...extraHeaders
     }
   });
 }
@@ -53,7 +86,10 @@ export default {
     const origin = request.headers.get('Origin') || '';
 
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+      if (!isAllowedOrigin(origin)) {
+        return new Response(null, { status: 403, headers: { ...SECURITY_HEADERS, Vary: 'Origin' } });
+      }
+      return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...corsHeaders(origin) } });
     }
 
     const url = new URL(request.url);
@@ -61,8 +97,24 @@ export default {
       return jsonResponse({ error: 'Not found' }, 404, origin);
     }
 
-    if (origin && !isAllowedOrigin(origin)) {
+    if (!isAllowedOrigin(origin)) {
       return jsonResponse({ error: 'Origin not allowed' }, 403, origin);
+    }
+
+    const clientIp = request.headers.get('CF-Connecting-IP') || '';
+    if (isRateLimited(clientIp)) {
+      return jsonResponse({ error: 'Too many requests' }, 429, origin, { 'Retry-After': '60' });
+    }
+
+    const contentType = request.headers.get('Content-Type') || '';
+    if (!contentType.toLowerCase().includes('application/json')) {
+      return jsonResponse({ error: 'Unsupported Media Type' }, 415, origin);
+    }
+
+    const MAX_BODY_BYTES = 16 * 1024;
+    const contentLength = Number(request.headers.get('Content-Length') || 0);
+    if (contentLength > MAX_BODY_BYTES) {
+      return jsonResponse({ error: 'Payload too large' }, 413, origin);
     }
 
     if (!env.GEMINI_API_KEY) {
@@ -71,7 +123,11 @@ export default {
 
     let body;
     try {
-      body = await request.json();
+      const rawBody = await request.text();
+      if (rawBody.length > MAX_BODY_BYTES) {
+        return jsonResponse({ error: 'Payload too large' }, 413, origin);
+      }
+      body = JSON.parse(rawBody);
     } catch {
       return jsonResponse({ error: 'Invalid JSON body' }, 400, origin);
     }
@@ -93,25 +149,34 @@ export default {
 
     const contents = [...history, { role: 'user', parts: [{ text: message }] }];
 
-    const geminiRes = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: {
-            temperature: 0.35,
-            maxOutputTokens: 500,
-            responseMimeType: 'application/json'
-          }
-        })
+    let geminiRes;
+    try {
+      geminiRes = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': env.GEMINI_API_KEY
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents,
+            generationConfig: {
+              temperature: 0.35,
+              maxOutputTokens: 500,
+              responseMimeType: 'application/json'
+            }
+          }),
+          signal: AbortSignal.timeout(15000)
+        }
+      );
+    } catch (err) {
+      if (err && err.name === 'TimeoutError') {
+        return jsonResponse({ error: 'Upstream AI timeout' }, 504, origin);
       }
-    );
+      return jsonResponse({ error: 'Upstream AI error' }, 502, origin);
+    }
 
     if (!geminiRes.ok) {
       return jsonResponse({ error: 'Upstream AI error' }, 502, origin);

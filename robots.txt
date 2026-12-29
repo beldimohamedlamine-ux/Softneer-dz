@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beldimohamedlamine-ux.github.io/Softneer-dz/sitemap.xml
+Sitemap: https://softneer-dz.com/sitemap.xml

@@ -36,6 +36,8 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
 
+const BLOCKED_PREFIXES = ['.git', '.env', '.dev.vars', 'data', 'workers', 'scripts', 'wrangler.jsonc'];
+
 function safeResolve(urlPath) {
   const cleanUrl = urlPath.split('?')[0].split('#')[0];
   let decoded;
@@ -45,8 +47,12 @@ function safeResolve(urlPath) {
     return null;
   }
   const relative = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  const firstSegment = relative.split('/')[0];
+  if (BLOCKED_PREFIXES.some((prefix) => firstSegment === prefix || firstSegment.startsWith('.env'))) {
+    return null;
+  }
   let resolved = path.resolve(ROOT_DIR, relative);
-  if (!resolved.startsWith(ROOT_DIR)) {
+  if (resolved !== ROOT_DIR && !resolved.startsWith(ROOT_DIR + path.sep)) {
     return null;
   }
   if (!path.extname(resolved) && fs.existsSync(`${resolved}.html`)) {
@@ -64,7 +70,32 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
+const leadRateMap = new Map();
+
+function isLeadRateLimited(ip) {
+  const now = Date.now();
+  const key = ip || 'local';
+  const entry = leadRateMap.get(key);
+  if (!entry || now - entry.windowStart >= 60_000) {
+    leadRateMap.set(key, { windowStart: now, count: 1 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > 10;
+}
+
 function handleLeadsPost(req, res) {
+  if (isLeadRateLimited(req.socket?.remoteAddress)) {
+    sendJson(res, 429, { ok: false, error: 'Trop de requêtes. Réessayez dans une minute.' });
+    return;
+  }
+
+  const contentType = String(req.headers['content-type'] || '');
+  if (!contentType.toLowerCase().includes('application/json')) {
+    sendJson(res, 415, { ok: false, error: 'Content-Type application/json requis.' });
+    return;
+  }
+
   const chunks = [];
   let totalBytes = 0;
   const MAX_BYTES = 32 * 1024;

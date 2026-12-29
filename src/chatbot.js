@@ -211,6 +211,8 @@ export function initChatbot() {
   form.className = 'softneer-chat-form';
   const input = document.createElement('textarea');
   input.className = 'softneer-chat-input';
+  input.id = 'softneer-chat-input';
+  input.name = 'message';
   input.rows = 1;
   input.maxLength = 800;
   const sendBtn = document.createElement('button');
