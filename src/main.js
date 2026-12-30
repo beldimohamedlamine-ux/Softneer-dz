@@ -1874,21 +1874,17 @@ if (processSection && !prefersReducedMotion) {
 }
 
 /* --------------------------------------------------------------------------
-   14. 3D Orbit Image Sphere Showcase (Hero 67 Style — produits/sites-web.html)
+   14. Jockey-Inspired Continuous 16s 3D Cube-Net Video Loop (sites-web.html)
    -------------------------------------------------------------------------- */
-const orbitStage = document.querySelector('[data-orbit-sphere]');
-if (orbitStage) {
-  const viewport = orbitStage.querySelector('[data-orbit-viewport]');
-  const world = orbitStage.querySelector('[data-orbit-world]');
-  const prevBtn = orbitStage.querySelector('[data-orbit-prev]');
-  const nextBtn = orbitStage.querySelector('[data-orbit-next]');
-  const toggleBtn = orbitStage.querySelector('[data-orbit-toggle]');
-  const counterEl = orbitStage.querySelector('[data-orbit-counter]');
-  const progressEl = orbitStage.querySelector('[data-orbit-progress]');
-  const captionIdxEl = orbitStage.querySelector('[data-orbit-caption-index]');
-  const captionTitleEl = orbitStage.querySelector('[data-orbit-caption-title]');
-  const focusCard = orbitStage.querySelector('[data-orbit-focus-card]');
-  const focusImg = orbitStage.querySelector('[data-orbit-focus-img]');
+const jockeyRoot = document.querySelector('[data-jockey-showcase]');
+if (jockeyRoot) {
+  const arms = {
+    center: jockeyRoot.querySelector('[data-jockey-arm="center"]'),
+    top: jockeyRoot.querySelector('[data-jockey-arm="top"]'),
+    bottom: jockeyRoot.querySelector('[data-jockey-arm="bottom"]'),
+    left: jockeyRoot.querySelector('[data-jockey-arm="left"]'),
+    right: jockeyRoot.querySelector('[data-jockey-arm="right"]')
+  };
 
   const siteOrder = ['pmq-services', 'cabex-certification', 'ahf-consulting'];
   const siteProjects = siteOrder
@@ -1902,292 +1898,320 @@ if (orbitStage) {
       if (proj.gallery[i]) {
         items.push({
           ...proj.gallery[i],
+          projectId: proj.id,
+          galleryIndex: i,
           siteTitle: proj.title
         });
       }
     }
   }
 
-  if (world && viewport && items.length) {
-    const rings = [
-      { lat: -50, count: 7 },
-      { lat: -25, count: 10 },
-      { lat: 0, count: 11 },
-      { lat: 25, count: 10 },
-      { lat: 50, count: 7 }
-    ];
+  if (arms.center && items.length) {
+    const THERMALS = ['lime', 'pink', 'amber', 'green'];
 
-    const tiles = [];
-    const primaryTiles = new Array(items.length).fill(null);
-    let slotIdx = 0;
-
-    for (const ring of rings) {
-      for (let j = 0; j < ring.count; j += 1) {
-        const lon = (j / ring.count) * 360 + (Math.abs(ring.lat) === 30 ? 22.5 : 0);
-        const itemIndex = slotIdx % items.length;
-        const item = items[itemIndex];
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'orbit-tile';
-        btn.setAttribute('aria-label', item.title);
-        btn.dataset.orbitItem = String(itemIndex);
-
-        const img = document.createElement('img');
-        img.src = resolveAssetPath(item.webp || item.src);
-        img.alt = item.title;
-        img.width = 1440;
-        img.height = 900;
-        img.decoding = 'async';
-        img.draggable = false;
-        btn.appendChild(img);
-        world.appendChild(btn);
-
-        const tileObj = { el: btn, lat: ring.lat, lon, itemIndex };
-        tiles.push(tileObj);
-
-        if (ring.lat === 0 && !primaryTiles[itemIndex]) {
-          primaryTiles[itemIndex] = tileObj;
-        } else if (!primaryTiles[itemIndex] && Math.abs(ring.lat) === 28) {
-          primaryTiles[itemIndex] = tileObj;
-        }
-        slotIdx += 1;
-      }
-    }
-
-    let radius = 310;
-    let baseZ = -130;
-    const updateSphereDimensions = () => {
-      const w = orbitStage.clientWidth || 1000;
-      const h = orbitStage.clientHeight || 540;
-      const isMobile = w < 640;
-      radius = isMobile ? Math.min(w * 0.44, h * 0.44, 165) : Math.min(w * 0.42, h * 0.48, 300);
-      baseZ = -Math.round(radius * 0.42);
-      const tileW = Math.round(radius * 0.50);
-      const tileH = Math.round(tileW * 0.75);
-      orbitStage.style.setProperty('--orbit-tile-w', `${tileW}px`);
-      orbitStage.style.setProperty('--orbit-tile-h', `${tileH}px`);
-      orbitStage.style.setProperty('--orbit-perspective', `${Math.round(radius * 2.25)}px`);
-
-      for (const tile of tiles) {
-        tile.el.style.transform = `rotateY(${tile.lon}deg) rotateX(${-tile.lat}deg) translateZ(${radius}px)`;
-      }
+    const ARM_SLOTS = {
+      top: new Map([
+        ['1,0', { itemIdx: 0, featured: true, tag: 'HERO' }],
+        ['3,1', { itemIdx: 1 }],
+        ['0,2', { itemIdx: 2 }],
+        ['2,2', { itemIdx: 3, featured: true, tag: 'MULTILINGUE' }],
+        ['4,2', { itemIdx: 4 }],
+        ['1,3', { itemIdx: 5 }],
+        ['3,3', { itemIdx: 6, featured: true, tag: 'SEO' }],
+        ['0,4', { itemIdx: 7 }],
+        ['2,4', { itemIdx: 8 }]
+      ]),
+      left: new Map([
+        ['0,1', { itemIdx: 10, featured: true, tag: 'MOBILE' }],
+        ['2,0', { itemIdx: 11 }],
+        ['3,2', { itemIdx: 0, featured: true, tag: 'AUDIT ISO', pillar: 'CAB.EX · AUDIT ISO' }],
+        ['4,1', { itemIdx: 1 }],
+        ['1,3', { itemIdx: 7 }],
+        ['2,4', { itemIdx: 1 }]
+      ]),
+      center: new Map([
+        ['1,1', { itemIdx: 2, featured: true, tag: 'CATALOGUE', pillar: 'AHF · 9 NORMES' }],
+        ['3,1', { itemIdx: 3 }],
+        ['0,3', { itemIdx: 8 }],
+        ['2,3', { itemIdx: 9, featured: true, tag: 'UX/UI' }],
+        ['4,3', { itemIdx: 10 }],
+        ['1,4', { itemIdx: 2 }],
+        ['3,4', { itemIdx: 3 }]
+      ]),
+      right: new Map([
+        ['0,1', { itemIdx: 4, featured: true, tag: 'PORTAIL B2B', pillar: 'PMQ SERVICES · FR/EN/AR' }],
+        ['2,0', { itemIdx: 5 }],
+        ['4,1', { itemIdx: 6 }],
+        ['1,3', { itemIdx: 11, featured: true, tag: 'RAPIDE', pillar: 'SIMULATEUR MÉTIER' }],
+        ['3,3', { itemIdx: 0 }],
+        ['0,4', { itemIdx: 4 }]
+      ]),
+      bottom: new Map([
+        ['0,0', { itemIdx: 5, featured: true, tag: 'SUR MESURE' }],
+        ['2,1', { itemIdx: 6 }],
+        ['4,1', { itemIdx: 7 }],
+        ['1,2', { itemIdx: 8 }],
+        ['3,3', { itemIdx: 9 }]
+      ])
     };
 
-    updateSphereDimensions();
-
-    let rotY = 18;
-    let rotX = -6;
-    let targetRotY = 18;
-    let targetRotX = -6;
-    let zoomZ = baseZ;
-    let targetZoomZ = baseZ;
-    let velY = 0;
-    let velX = 0;
-    let focusIndex = -1;
-    let isDragging = false;
-    let didDrag = false;
-    let lastX = 0;
-    let lastY = 0;
-    let rafId = null;
-
-    const pad2 = (n) => String(n).padStart(2, '0');
-
-    const syncFocusUI = () => {
-      const isFocused = focusIndex >= 0;
-      orbitStage.classList.toggle('is-focused', isFocused);
-      if (counterEl) {
-        counterEl.textContent = `${pad2(isFocused ? focusIndex + 1 : 0)} / ${pad2(items.length)}`;
-      }
-      if (progressEl) {
-        progressEl.style.width = isFocused ? `${((focusIndex + 1) / items.length) * 100}%` : '0%';
-      }
-      if (toggleBtn) {
-        toggleBtn.textContent = isFocused ? '×' : '+';
-        toggleBtn.setAttribute('aria-pressed', isFocused ? 'true' : 'false');
-        toggleBtn.setAttribute('aria-label', isFocused ? 'Fermer la vue focus' : 'Ouvrir la vue focus');
-      }
-      if (captionIdxEl && captionTitleEl) {
-        if (isFocused) {
-          captionIdxEl.textContent = pad2(focusIndex + 1);
-          captionTitleEl.textContent = items[focusIndex].title;
-        } else {
-          captionIdxEl.textContent = '';
-          captionTitleEl.textContent = '';
-        }
-      }
-      const activeTile = isFocused ? primaryTiles[focusIndex] : null;
-      for (const tile of tiles) {
-        tile.el.classList.toggle('is-active-tile', tile === activeTile);
-      }
-      if (focusCard && focusImg) {
-        if (isFocused) {
-          const item = items[focusIndex];
-          focusImg.src = resolveAssetPath(item.webp || item.src);
-          focusImg.alt = item.title;
-          focusCard.hidden = false;
-        } else {
-          focusCard.hidden = true;
-        }
-      }
+    const ARM_GHOSTS = {
+      top: new Set(['0,0', '2,1', '1,2', '4,3', '3,4']),
+      left: new Set(['1,0', '3,0', '2,1', '0,2', '4,3']),
+      center: new Set(['0,1', '2,1', '4,1', '1,2', '3,2']),
+      right: new Set(['1,1', '3,1', '0,2', '2,3', '4,3']),
+      bottom: new Set(['1,0', '3,0', '0,3', '2,4'])
     };
 
-    const focusItem = (idx) => {
-      const total = items.length;
-      focusIndex = ((idx % total) + total) % total;
-      const tile = primaryTiles[focusIndex];
-      if (tile) {
-        const desiredY = -tile.lon;
-        const deltaY = ((((desiredY - rotY) % 360) + 540) % 360) - 180;
-        targetRotY = rotY + deltaY;
-        targetRotX = tile.lat;
-        targetZoomZ = radius * 0.35;
-      }
-      velX = 0;
-      velY = 0;
-      syncFocusUI();
-    };
+    let thermalIdx = 0;
 
-    const clearFocus = () => {
-      focusIndex = -1;
-      targetZoomZ = baseZ;
-      syncFocusUI();
-    };
+    Object.entries(arms).forEach(([armName, armEl]) => {
+      if (!armEl) return;
+      const slots = ARM_SLOTS[armName] || new Map();
+      const ghosts = ARM_GHOSTS[armName] || new Set();
 
-    tiles.forEach((tile) => {
-      tile.el.addEventListener('click', () => {
-        if (didDrag) return;
-        if (focusIndex === tile.itemIndex) {
-          clearFocus();
-          return;
-        }
-        focusItem(tile.itemIndex);
-      });
-    });
+      for (let r = 0; r < 5; r += 1) {
+        for (let c = 0; c < 5; c += 1) {
+          const key = `${c},${r}`;
+          const cell = document.createElement('div');
+          cell.className = 'jockey-cell';
 
-    if (focusCard) {
-      focusCard.addEventListener('click', () => {
-        if (focusIndex >= 0) clearFocus();
-      });
-    }
+          const slot = slots.get(key);
+          if (slot) {
+            const item = items[slot.itemIdx % items.length];
+            if (slot.featured) cell.classList.add('is-featured');
+            if (slot.pillar) cell.classList.add('has-pillar');
 
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        focusItem(focusIndex <= 0 ? items.length - 1 : focusIndex - 1);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        focusItem(focusIndex < 0 ? 0 : focusIndex + 1);
-      });
-    }
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        if (focusIndex >= 0) {
-          clearFocus();
-        } else {
-          focusItem(0);
-        }
-      });
-    }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'jockey-tile-btn';
+            if (slot.featured) btn.classList.add('is-featured');
+            btn.dataset.openSiteGallery = item.projectId;
+            btn.dataset.galleryIndex = String(item.galleryIndex);
+            btn.setAttribute('aria-label', `${item.siteTitle} — ${item.title}`);
 
-    orbitStage.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        focusItem(focusIndex < 0 ? 0 : focusIndex + 1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        focusItem(focusIndex <= 0 ? items.length - 1 : focusIndex - 1);
-      } else if (event.key === 'Escape' && focusIndex >= 0) {
-        clearFocus();
-      }
-    });
+            const img = document.createElement('img');
+            img.src = resolveAssetPath(item.webp || item.fallback);
+            img.alt = item.alt || item.title;
+            img.width = item.width || 1440;
+            img.height = item.height || 900;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            btn.appendChild(img);
 
-    viewport.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'mouse' && event.button !== 0) return;
-      isDragging = true;
-      didDrag = false;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      velX = 0;
-      velY = 0;
-      viewport.classList.add('is-dragging');
-    });
+            const thermal = document.createElement('span');
+            thermal.className = `jockey-tile-thermal jockey-tile-thermal--${THERMALS[thermalIdx % THERMALS.length]}`;
+            thermal.setAttribute('aria-hidden', 'true');
+            btn.appendChild(thermal);
+            thermalIdx += 1;
 
-    window.addEventListener('pointermove', (event) => {
-      if (!isDragging) return;
-      const dx = event.clientX - lastX;
-      const dy = event.clientY - lastY;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-        didDrag = true;
-        if (focusIndex >= 0) clearFocus();
-      }
-      lastX = event.clientX;
-      lastY = event.clientY;
-      velY = dx * 0.24;
-      velX = event.pointerType === 'touch' ? 0 : -dy * 0.22;
-      rotY += velY;
-      rotX = Math.max(-88, Math.min(88, rotX + velX));
-      targetRotY = rotY;
-      targetRotX = rotX;
-    });
-
-    const endDrag = () => {
-      if (!isDragging) return;
-      isDragging = false;
-      viewport.classList.remove('is-dragging');
-      window.setTimeout(() => {
-        didDrag = false;
-      }, 60);
-    };
-
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
-
-    const tick = () => {
-      if (!prefersReducedMotion) {
-        if (focusIndex >= 0) {
-          rotY += (targetRotY - rotY) * 0.1;
-          rotX += (targetRotX - rotX) * 0.1;
-          zoomZ += (targetZoomZ - zoomZ) * 0.1;
-        } else if (!isDragging) {
-          rotY += velY + 0.12;
-          rotX = Math.max(-88, Math.min(88, rotX + velX));
-          velY *= 0.94;
-          velX *= 0.94;
-          zoomZ += (baseZ - zoomZ) * 0.1;
-        }
-        world.style.transform = `translateZ(${zoomZ.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    if (!prefersReducedMotion) {
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            if (entries[0].isIntersecting) {
-              if (rafId === null) rafId = window.requestAnimationFrame(tick);
-            } else if (rafId !== null) {
-              window.cancelAnimationFrame(rafId);
-              rafId = null;
+            if (slot.featured) {
+              const dot = document.createElement('span');
+              dot.className = 'jockey-tile-dot';
+              dot.setAttribute('aria-hidden', 'true');
+              btn.appendChild(dot);
             }
-          },
-          { threshold: 0.05 }
-        );
-        observer.observe(orbitStage);
-      } else {
-        rafId = window.requestAnimationFrame(tick);
+
+            cell.appendChild(btn);
+
+            if (slot.tag) {
+              const tagEl = document.createElement('span');
+              tagEl.className = 'jockey-tag-p1';
+              tagEl.setAttribute('aria-hidden', 'true');
+              tagEl.textContent = slot.tag;
+              cell.appendChild(tagEl);
+            }
+
+            if (slot.pillar) {
+              const pillar = document.createElement('div');
+              pillar.className = 'jockey-pillar';
+              pillar.setAttribute('aria-hidden', 'true');
+              pillar.innerHTML = `<span class="jockey-pillar-pill">${slot.pillar}</span><span class="jockey-pillar-stem"></span><span class="jockey-pillar-anchor"></span>`;
+              cell.appendChild(pillar);
+            }
+          } else if (ghosts.has(key)) {
+            cell.classList.add('jockey-cell--ghost');
+            cell.setAttribute('aria-hidden', 'true');
+          }
+
+          armEl.appendChild(cell);
+        }
       }
-    }
+    });
 
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(updateSphereDimensions).observe(orbitStage);
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const seg = (t, a, b) => ease(clamp01((t - a) / (b - a)));
+    const lerp = (a, b, k) => a + (b - a) * k;
+
+    const renderFrame = (t) => {
+      let fold = 1;
+      let rx = -22;
+      let ry = 20;
+      let tx = 0;
+      let ty = 78;
+      let tz = 0;
+      let scale = 1.32;
+      let introO = 1;
+      let introY = 0;
+      let leftO = 0;
+      let trackY = 0;
+      let vpOx = 50;
+      let vpOy = 56;
+      let fogO = 0;
+
+      if (t < 0.13) {
+        ry = 20 + 32 * seg(t, 0, 0.13);
+      } else if (t < 0.27) {
+        const k = seg(t, 0.13, 0.27);
+        fold = lerp(1, 0, k);
+        rx = lerp(-22, 0, k);
+        ry = lerp(52, 0, k);
+        tx = lerp(0, 12, k);
+        ty = lerp(78, 0, k);
+        scale = lerp(1.32, 1.12, k);
+        introO = 1 - k;
+        introY = lerp(0, -20, k);
+        leftO = k;
+        vpOx = lerp(50, 62, k);
+        vpOy = lerp(56, 50, k);
+      } else if (t < 0.36) {
+        const k = seg(t, 0.27, 0.36);
+        fold = 0;
+        rx = 0;
+        ry = 0;
+        tx = 12;
+        ty = 0;
+        scale = lerp(1.12, 1.15, k);
+        introO = 0;
+        leftO = 1;
+        vpOx = 62;
+        vpOy = 50;
+      } else if (t < 0.62) {
+        const k = seg(t, 0.36, 0.47);
+        const drift = seg(t, 0.47, 0.62);
+        fold = 0;
+        rx = lerp(0, 68, k);
+        ry = 0;
+        tx = 12;
+        ty = lerp(0, 36, k) + 14 * drift;
+        scale = lerp(1.15, 1.42, k);
+        introO = 0;
+        leftO = 1;
+        trackY = lerp(0, -33.3333, k);
+        vpOx = 62;
+        vpOy = 50;
+        fogO = lerp(0, 0.75, k);
+      } else if (t < 0.86) {
+        const k = seg(t, 0.62, 0.84);
+        fold = 0;
+        rx = lerp(68, 71, k);
+        ry = 0;
+        tx = lerp(12, 10, k);
+        ty = lerp(50, 112, k);
+        tz = lerp(0, 96, k);
+        scale = lerp(1.42, 1.68, k);
+        introO = 0;
+        leftO = 1;
+        trackY = lerp(-33.3333, -66.6666, k);
+        vpOx = 62;
+        vpOy = 50;
+        fogO = lerp(0.75, 1, k);
+      } else {
+        const k = seg(t, 0.86, 1.0);
+        fold = lerp(0, 1, k);
+        rx = lerp(71, -22, k);
+        ry = lerp(0, 20, k);
+        tx = lerp(10, 0, k);
+        ty = lerp(112, 78, k);
+        tz = lerp(96, 0, k);
+        scale = lerp(1.68, 1.32, k);
+        introO = k;
+        introY = lerp(20, 0, k);
+        leftO = 1 - k;
+        trackY = -66.6666;
+        vpOx = lerp(62, 50, k);
+        vpOy = lerp(50, 56, k);
+        fogO = 1 - k;
+      }
+
+      const p1O = seg(t, 0.25, 0.30) * (1 - seg(t, 0.34, 0.39));
+      const nonfeatO = 1 - 0.84 * p1O;
+      const nonfeatGray = p1O;
+      const thermO = seg(t, 0.41, 0.48) * (1 - seg(t, 0.59, 0.65));
+      const imgSat = 1 + 1.1 * thermO;
+      const imgCon = 1 + 0.18 * thermO;
+      const imgBri = 1 + 0.08 * thermO;
+
+      const s = jockeyRoot.style;
+      s.setProperty('--fold', fold.toFixed(4));
+      s.setProperty('--net-tx', `${tx.toFixed(2)}vw`);
+      s.setProperty('--net-ty', `${ty.toFixed(1)}px`);
+      s.setProperty('--net-tz', `${tz.toFixed(1)}px`);
+      s.setProperty('--net-rx', `${rx.toFixed(2)}deg`);
+      s.setProperty('--net-ry', `${ry.toFixed(2)}deg`);
+      s.setProperty('--net-scale', scale.toFixed(4));
+      s.setProperty('--intro-o', introO.toFixed(3));
+      s.setProperty('--intro-y', `${introY.toFixed(1)}px`);
+      s.setProperty('--left-o', leftO.toFixed(3));
+      s.setProperty('--track-y', `${trackY.toFixed(3)}%`);
+      s.setProperty('--vp-ox', `${vpOx.toFixed(2)}%`);
+      s.setProperty('--vp-oy', `${vpOy.toFixed(2)}%`);
+      s.setProperty('--nonfeat-o', nonfeatO.toFixed(3));
+      s.setProperty('--nonfeat-gray', nonfeatGray.toFixed(3));
+      s.setProperty('--p1-o', p1O.toFixed(3));
+      s.setProperty('--thermal-o', (0.78 * thermO).toFixed(3));
+      s.setProperty('--pillar-o', thermO.toFixed(3));
+      s.setProperty('--img-sat', imgSat.toFixed(3));
+      s.setProperty('--img-con', imgCon.toFixed(3));
+      s.setProperty('--img-bri', imgBri.toFixed(3));
+      s.setProperty('--fog-o', fogO.toFixed(3));
+    };
+
+    if (prefersReducedMotion) {
+      renderFrame(0.36);
     } else {
-      window.addEventListener('resize', updateSphereDimensions);
-    }
+      const LOOP_MS = 10500;
+      let startTs = null;
+      let rafId = null;
+      let isInView = true;
 
-    syncFocusUI();
+      const loop = (ts) => {
+        if (startTs === null) startTs = ts;
+        const t = ((ts - startTs) % LOOP_MS) / LOOP_MS;
+        renderFrame(t);
+        if (isInView) {
+          rafId = window.requestAnimationFrame(loop);
+        } else {
+          rafId = null;
+        }
+      };
+
+      const startLoop = () => {
+        if (rafId === null && isInView) {
+          rafId = window.requestAnimationFrame(loop);
+        }
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isInView = entry.isIntersecting;
+              if (isInView) startLoop();
+              else if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        io.observe(jockeyRoot);
+      }
+
+      startLoop();
+    }
   }
 }
 

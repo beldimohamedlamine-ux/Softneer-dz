@@ -165,7 +165,7 @@ ol {
   }
 }
 
-/* Full-bleed horizontal architectural rule + intersection crosshairs (+) */
+/* Full-bleed horizontal architectural rule */
 .grid-divider {
   position: relative;
   width: 100%;
@@ -178,51 +178,6 @@ ol {
   max-width: calc(var(--container-max) + 2px);
   height: 1px;
   margin-inline: auto;
-}
-
-.crosshair {
-  display: none;
-}
-
-@media (min-width: 1120px) {
-  .crosshair {
-    display: block;
-    position: absolute;
-    top: -6px;
-    width: 13px;
-    height: 13px;
-    pointer-events: none;
-    color: var(--gray-400);
-  }
-
-  .crosshair--left {
-    left: -6px;
-  }
-
-  .crosshair--right {
-    right: -6px;
-  }
-
-  .crosshair::before,
-  .crosshair::after {
-    content: '';
-    position: absolute;
-    background: currentColor;
-  }
-
-  .crosshair::before {
-    top: 6px;
-    left: 0;
-    width: 13px;
-    height: 1px;
-  }
-
-  .crosshair::after {
-    left: 6px;
-    top: 0;
-    width: 1px;
-    height: 13px;
-  }
 }
 
 /* Typography Utilities */
