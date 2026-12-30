@@ -4112,6 +4112,46 @@ body.page-nexere-bg .page-hero.hrm-video-hero {
   color: var(--white);
 }
 
+@media (max-width: 767px) {
+  body.page-hrm-bg .page-hero.hrm-video-hero,
+  body.page-nexere-bg .page-hero.hrm-video-hero {
+    min-height: 0;
+    margin-top: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--navy-950);
+  }
+
+  .hrm-video-hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+  }
+
+  .hrm-video-hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--navy-950);
+  }
+
+  .hrm-video-hero-scrim {
+    background: linear-gradient(180deg, rgba(5, 14, 31, 0) 65%, rgba(5, 14, 31, 0.95) 100%);
+  }
+
+  .hrm-video-hero-content {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .hrm-video-hero .page-hero-title {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+  }
+}
+
 /* ==========================================================================
    Flat 4-Tab Website Categories Block (produits/sites-web.html)
    ========================================================================== */
@@ -6007,8 +6047,27 @@ html[dir="rtl"] .softneer-chat-panel {
 
 @media (max-width: 767px) {
   .jockey-window {
-    height: 36rem;
-    --arm: 74px;
+    height: 33rem;
+    --arm: 56px;
+  }
+
+  .jockey-viewport {
+    height: 21rem;
+    bottom: auto;
+  }
+
+  .jockey-left-rail {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    top: auto;
+    bottom: 0.75rem;
+    height: 10.5rem;
+    text-align: center;
+  }
+
+  .jockey-left-rail .jockey-pill {
+    margin-inline: auto;
   }
 }
 
@@ -6581,5 +6640,15 @@ html[dir="rtl"] .softneer-chat-panel {
 
   .contact-card-section {
     margin-top: -3.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .contact-submit-btn {
+    width: 100%;
+  }
+
+  .contact-info-item {
+    flex-wrap: wrap;
   }
 }

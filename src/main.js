@@ -2143,6 +2143,16 @@ if (jockeyRoot) {
       const imgCon = 1 + 0.18 * thermO;
       const imgBri = 1 + 0.08 * thermO;
 
+      const isMobile = window.innerWidth < 768;
+      if (isMobile) {
+        tx = 0;
+        ty *= 0.35;
+        tz *= 0.35;
+        scale *= 0.76;
+        vpOx = 50;
+        vpOy = 50;
+      }
+
       const s = jockeyRoot.style;
       s.setProperty('--fold', fold.toFixed(4));
       s.setProperty('--net-tx', `${tx.toFixed(2)}vw`);
