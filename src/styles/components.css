@@ -5560,6 +5560,10 @@ html[dir="rtl"] .softneer-chat-panel {
     height: 54px;
   }
 
+  .softneer-chat-root.is-open .softneer-chat-launcher {
+    display: none;
+  }
+
   .softneer-chat-panel {
     position: fixed;
     inset: 0;

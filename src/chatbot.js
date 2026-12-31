@@ -1,11 +1,11 @@
 import { getLanguage } from './i18n/engine.js';
 
 /**
- * URL du proxy Cloudflare Worker (ex: 'https://softneer-chat.<compte>.workers.dev/chat').
+ * URL du proxy Cloudflare Worker même-origine (`/api/chat`).
  * IMPORTANT : Ne jamais placer de clé API IA ici. La clé GEMINI_API_KEY reste uniquement
- * dans les secrets chiffrés Cloudflare (`npx wrangler secret put GEMINI_API_KEY`).
+ * dans les secrets chiffrés Cloudflare du Worker `softneer-dz`.
  */
-export const CHAT_API_URL = 'https://softneer-chat.softneer-dz.workers.dev/chat';
+export const CHAT_API_URL = '/api/chat';
 
 const STORAGE_KEY = 'softneer_chat_v1';
 const MAX_HISTORY = 20;
