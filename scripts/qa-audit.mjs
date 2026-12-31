@@ -174,7 +174,7 @@ for (const page of htmlPages) {
 
   const staticVideos = [...html.matchAll(/<video\b[^>]*>/gs)].map((m) => m[0]);
   for (const vidTag of staticVideos) {
-    const hasPreload = /\bpreload="metadata"/.test(vidTag);
+    const hasPreload = /\bpreload="(?:metadata|none)"/.test(vidTag);
     const hasPoster = /\bposter="[^"]+"/.test(vidTag);
     record(hasPreload && hasPoster, `[${page}] <video> CLS & preload`, vidTag.replace(/\s+/g, ' ').slice(0, 80));
   }

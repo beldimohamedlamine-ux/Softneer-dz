@@ -2408,7 +2408,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--node-accent);
+  color: var(--navy-900);
   text-transform: none;
 }
 
@@ -3624,18 +3624,34 @@
 
 .deck-dot {
   position: relative;
-  width: 7px;
-  height: 7px;
+  min-width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: #CBD5E1;
-  overflow: hidden;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+}
+
+.deck-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: #CBD5E1;
   transition: width 260ms var(--ease-architect), background-color 200ms ease;
 }
 
 .deck-dot.is-active {
+  width: 44px;
+  height: 24px;
+  background: transparent;
+}
+
+.deck-dot.is-active::before {
   width: 36px;
   height: 6px;
   background: #E2E8F0;
@@ -3644,7 +3660,10 @@
 .deck-dot.is-active::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 4px;
+  right: 4px;
+  top: 9px;
+  height: 6px;
   border-radius: var(--radius-pill);
   background: #0284C7;
   transform-origin: left center;

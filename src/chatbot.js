@@ -179,7 +179,7 @@ export function initChatbot() {
   const headerLeft = document.createElement('div');
   headerLeft.className = 'softneer-chat-brand';
   const avatar = document.createElement('img');
-  avatar.src = resolveRel('public/assets/brand/logo-mark.png');
+  avatar.src = resolveRel('public/assets/brand/logo-mark.webp');
   avatar.alt = 'Softneer';
   avatar.width = 32;
   avatar.height = 32;
