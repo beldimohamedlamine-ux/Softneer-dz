@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexére — Big ERP Modulaire PME &amp; Industrie — Étude de Cas Softneer</title>
-  <meta name="description" content="Suite ERP unifiée actuellement en développement actif, articulant pilotage financier en DZD, gestion des stocks, achats/ventes, assurance qualité, ressources humaines et maintenance GMAO.">
+  <meta name="description" content="Suite ERP unifiée actuellement en développement actif, centrée sur l’assurance qualité (QMS), le laboratoire LIMS, la gestion des stocks, les achats/ventes, les ressources humaines et la maintenance GMAO.">
   <link rel="canonical" href="https://softneer-dz.com/produits/web-apps/nexere-erp">
   <meta property="og:site_name" content="Softneer">
   <meta property="og:type" content="article">
@@ -13,7 +13,7 @@
   <meta property="og:locale:alternate" content="ar_DZ">
   <meta property="og:url" content="https://softneer-dz.com/produits/web-apps/nexere-erp">
   <meta property="og:title" content="Nexére — Big ERP Modulaire PME &amp; Industrie — Softneer">
-  <meta property="og:description" content="Suite ERP unifiée actuellement en développement actif, articulant pilotage financier en DZD, gestion des stocks, achats/ventes, assurance qualité, ressources humaines et maintenance GMAO.">
+  <meta property="og:description" content="Suite ERP unifiée actuellement en développement actif, centrée sur l’assurance qualité (QMS), le laboratoire LIMS, la gestion des stocks, les achats/ventes, les ressources humaines et la maintenance GMAO.">
   <meta property="og:image" content="https://softneer-dz.com/public/assets/images/og/og-nexere.jpg">
   <meta property="og:image:secure_url" content="https://softneer-dz.com/public/assets/images/og/og-nexere.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://softneer-dz.com/produits/web-apps/nexere-erp">
   <meta name="twitter:title" content="Nexére — Big ERP Modulaire PME &amp; Industrie — Softneer">
-  <meta name="twitter:description" content="Suite ERP unifiée actuellement en développement actif, articulant pilotage financier en DZD, gestion des stocks, achats/ventes, assurance qualité, ressources humaines et maintenance GMAO.">
+  <meta name="twitter:description" content="Suite ERP unifiée actuellement en développement actif, centrée sur l’assurance qualité (QMS), le laboratoire LIMS, la gestion des stocks, les achats/ventes, les ressources humaines et la maintenance GMAO.">
   <meta name="twitter:image" content="https://softneer-dz.com/public/assets/images/og/og-nexere.jpg">
   <meta name="twitter:image:alt" content="Nexére — Big ERP Modulaire PME &amp; Industrie — Softneer">
   <link rel="icon" type="image/png" href="../../public/assets/brand/favicon.png">
@@ -130,7 +130,50 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero hrm-video-hero">
+    <section id="nexere-campus" class="nexere-diorama-section" aria-label="Maquette 3D interactive des 7 pôles Nexére ERP">
+      <div class="container nexere-hero-grid">
+        <div class="nexere-hero-copy">
+          <h1 class="nexere-hero-h1">Un écosystème ERP complet.</h1>
+          <p class="nexere-hero-lead">Pilotage Qualité, PME &amp; Industrie</p>
+          <p class="nexere-hero-desc">
+            Qualité, laboratoire LIMS, stocks, achats/ventes, maintenance GMAO, RH &amp; paie HRM+ et rapports BI : sept pôles natifs bâtis sur les mêmes principes d’intégrité et de souveraineté des données.
+          </p>
+          <div class="nexere-hero-cta-row">
+            <button type="button" class="btn nexere-browse-btn" data-nexere-browse>Parcourir les 7 pôles</button>
+            <a href="../../contact.html?solution=erp" class="btn nexere-ghost-btn">Demander une démo</a>
+          </div>
+          <p class="nexere-drag-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg>
+            <span>Glissez pour faire pivoter la maquette, choisissez un bâtiment.</span>
+          </p>
+        </div>
+
+        <div class="nexere-diorama-wrap">
+          <div class="nexere-diorama-stage" data-nexere-diorama>
+            <canvas class="nexere-diorama-canvas" data-nexere-canvas aria-label="Maquette 3D interactive des 7 pôles Nexére ERP"></canvas>
+            <div class="nexere-diorama-labels" data-nexere-labels data-no-i18n></div>
+
+            <div class="nexere-diorama-fallback" data-nexere-fallback hidden>
+              <p>Votre navigateur ne prend pas en charge WebGL. Découvrez les 7 pôles Nexére ERP ci-dessous.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="nexere-pole-bar" role="group" aria-label="Sélectionner un pôle Nexére ERP">
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="qualite"><span class="nexere-pole-dot" style="background:#60A5FA;"></span>Assurance Qualité</button>
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="lims"><span class="nexere-pole-dot" style="background:#38BDF8;"></span>Laboratoire LIMS</button>
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="inventaire"><span class="nexere-pole-dot" style="background:#F472B6;"></span>Inventaire &amp; Stocks</button>
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="ventes"><span class="nexere-pole-dot" style="background:#FB923C;"></span>Ventes &amp; Achats</button>
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="hrm"><span class="nexere-pole-dot" style="background:#34D399;"></span>HRM+ Intégré</button>
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="gmao"><span class="nexere-pole-dot" style="background:#FBBF24;"></span>Maintenance GMAO</button>
+          <button type="button" class="nexere-pole-btn" data-nexere-pole="bi"><span class="nexere-pole-dot" style="background:#A855F7;"></span>BI &amp; Rapports</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-hero hrm-video-hero hrm-video-hero--below">
       <div class="hrm-video-hero-media" aria-hidden="true">
         <video
           class="hrm-video-hero-bg"
@@ -164,8 +207,8 @@
                 <strong style="font-size:1.125rem;color:var(--text-heading);">7 modules ERP natifs</strong>
               </div>
               <div class="module-cell" style="background:var(--white);">
-                <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">Devise native</span>
-                <strong style="font-size:1.125rem;color:var(--text-heading);">DZD (Dinar algérien)</strong>
+                <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">Pôle central</span>
+                <strong style="font-size:1.125rem;color:var(--text-heading);">Qualité &amp; Conformité QMS</strong>
               </div>
               <div class="module-cell" style="background:var(--white);">
                 <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">Statut actuel</span>
@@ -178,13 +221,13 @@
               <span class="mono-tag" style="color:var(--color-eyebrow);">01 · CONTEXTE &amp; PROBLÉMATIQUE</span>
               <h2 style="font-size:1.125rem;font-weight:600;">Enjeux opérationnels initiaux</h2>
               <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Les PME industrielles et de distribution utilisent fréquemment des outils séparés pour le stock, la facturation, la qualité et la maintenance des équipements, créant des écarts de pilotage.</p>
-              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;"><strong>Problème ciblé :</strong> Unifier dans une seule interface réactive les flux opérationnels souvent cloisonnés entre comptabilité matière, qualité, RH et maintenance équipements.</p>
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;"><strong>Problème ciblé :</strong> Unifier dans une seule interface réactive les flux opérationnels souvent cloisonnés entre gestion des stocks, qualité, RH et maintenance équipements.</p>
             </article>
 
             <article class="arch-card">
               <span class="mono-tag" style="color:var(--color-eyebrow);">02 · SOLUTION &amp; RÉSULTAT</span>
               <h2 style="font-size:1.125rem;font-weight:600;">Architecture déployée</h2>
-              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Conception d’une console ERP modulaire centrée sur les flux en dinar algérien (DZD), intégrant 7 pôles natifs reliés à une base de données unique — avec HRM+ directement embarqué comme module RH &amp; Paie pour offrir une migration directe aux clients équipés de HRM+.</p>
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Conception d’une console ERP modulaire centrée sur la qualité (QMS) et le pilotage opérationnel, intégrant 7 pôles natifs reliés à une base de données unique — avec HRM+ directement embarqué comme module RH &amp; Paie pour offrir une migration directe aux clients équipés de HRM+.</p>
               <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;"><strong>Résultat :</strong> Noyau d’interface et tableau de bord consolidé opérationnels en environnement de développement actif, garantissant une continuité native entre HRM+ et Nexére ERP.</p>
             </article>
           </div>
@@ -199,7 +242,7 @@
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Pilotage consolidé en DZD : chiffre d’affaires mensuel, commandes en attente et projets actifs</span>
+                  <span>Pilotage consolidé &amp; LIMS : indicateurs qualité en temps réel, suivi des analyses laboratoire, commandes en attente et alertes stocks</span>
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -207,7 +250,7 @@
                 </li>
             </ul>
             <div class="tag-row" style="padding-top:8px;">
-              <span class="tech-tag">ERP</span><span class="tech-tag">DZD</span><span class="tech-tag">Stocks</span><span class="tech-tag">Qualité</span><span class="tech-tag">GMAO</span><span class="tech-tag">En développement</span>
+              <span class="tech-tag">ERP</span><span class="tech-tag">Qualité QMS</span><span class="tech-tag">LIMS</span><span class="tech-tag">Stocks</span><span class="tech-tag">GMAO</span><span class="tech-tag">En développement</span>
             </div>
           </article>
 
@@ -231,26 +274,26 @@
             <h2 class="section-title">Feuille de route Nexére &amp; architecture en couches.</h2>
             <p class="two-tone">
               <strong>Conçu pour remplacer les fichiers éparpillés et outils cloisonnés :</strong>
-              pilotage financier natif en dinar algérien (DZD), inventaire temps réel, achats/ventes, assurance qualité, RH et maintenance GMAO dans une console centrale haute vélocité.
+              assurance qualité QMS, laboratoire LIMS, inventaire, achats/ventes, RH et maintenance GMAO dans une console centrale haute vélocité.
             </p>
           </div>
 
           <div class="nexere-poles-grid" aria-label="Les 7 pôles de Nexére ERP">
             <div class="nexere-pole-cell">
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">01</span>
-              <strong>KPIs &amp; Finance DZD</strong>
+              <strong>Assurance Qualité</strong>
             </div>
             <div class="nexere-pole-cell">
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">02</span>
-              <strong>Inventaire &amp; Alertes</strong>
+              <strong>Laboratoire LIMS</strong>
             </div>
             <div class="nexere-pole-cell">
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">03</span>
-              <strong>Ventes &amp; Achats</strong>
+              <strong>Inventaire &amp; Alertes</strong>
             </div>
             <div class="nexere-pole-cell">
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">04</span>
-              <strong>Assurance Qualité</strong>
+              <strong>Ventes &amp; Achats</strong>
             </div>
             <div class="nexere-pole-cell">
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">05</span>
@@ -282,7 +325,7 @@
               <div>
                 <span class="mono-tag" style="color:var(--color-signal-dark);">Architecture Nexére ERP · Vue Éclatée 2.5D</span>
                 <h3 style="font-size:clamp(1.25rem,2.2vw,1.625rem);color:var(--white);font-weight:600;margin-top:6px;">
-                  Quatre couches modulaires reliées de la base unifiée jusqu’au pilotage DZD.
+                  Quatre couches modulaires reliées de la base unifiée jusqu’au pilotage Qualité.
                 </h3>
               </div>
               <span class="mono-tag" style="color:var(--text-on-dark-muted);">Survolez ou cliquez une couche (L01 → L04)</span>
@@ -311,15 +354,15 @@
                     <span class="iso-layer-title">L03 · Moteur ERP 7 Pôles &amp; HRM+ Intégré</span>
                     <span class="mono-tag" style="color:var(--color-signal-dark);">Cœur Métier</span>
                   </div>
-                  <p class="iso-layer-desc">Qualité QMS, Achats &amp; Ventes en DZD, Contrôle des Stocks &amp; Lots, Maintenance GMAO et gestion RH nativement propulsée par HRM+.</p>
+                  <p class="iso-layer-desc">Qualité QMS, Laboratoire LIMS, Achats &amp; Ventes, Contrôle des Stocks &amp; Lots, Maintenance GMAO et gestion RH nativement propulsée par HRM+.</p>
                 </button>
 
                 <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="3">
                   <div class="iso-layer-head">
-                    <span class="iso-layer-title">L04 · Console Direction &amp; Pilotage DZD</span>
+                    <span class="iso-layer-title">L04 · Console Direction &amp; Pilotage Qualité</span>
                     <span class="mono-tag" style="color:var(--color-signal-dark);">Interfaces UI</span>
                   </div>
-                  <p class="iso-layer-desc">Tableaux de bord consolidés multi-départements, suivi temps réel des alertes opérationnelles et rapports unifiés en dinar algérien.</p>
+                  <p class="iso-layer-desc">Tableaux de bord consolidés multi-départements, suivi temps réel des indicateurs qualité, alertes opérationnelles et rapports unifiés.</p>
                 </button>
               </div>
 
@@ -340,9 +383,9 @@
                     <span class="iso-plate-name">QMS · Stocks · GMAO · HRM+</span>
                     <span class="iso-plate-tag">Achats, Ventes &amp; RH natifs</span>
                   </button>
-                  <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Console Direction et Pilotage DZD">
+                  <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Console Direction et Pilotage Qualité">
                     <span class="iso-plate-code">L04 · Console</span>
-                    <span class="iso-plate-name">Nexére Big ERP · DZD</span>
+                    <span class="iso-plate-name">Nexére Big ERP · Qualité</span>
                     <span class="iso-plate-tag">KPIs &amp; Rapports consolidés</span>
                   </button>
                 </div>
@@ -390,8 +433,8 @@
             <div class="frame-viewport case-media-frameless"><picture><source srcset="../../public/assets/images/optimized/nexere-presentation-hero.webp" type="image/webp"><img src="../../public/assets/images/optimized/nexere-presentation-hero.jpg" alt="Visuel de présentation Nexére Big ERP : One ERP, Every department — Qualité, RH, Inventaire, Achats/Ventes et Maintenance" width="1920" height="1080" decoding="async"></picture></div>
           </div>
 
-          <div class="case-carousel-slide is-next-slide" data-slide-label="03 Console ERP" data-slide-caption="Vue centrale de Nexére (version en développement) : indicateurs KPI en DZD, état des stocks, qualité, ventes mensuelles et journal d’activité.">
-            <div class="frame-viewport case-media-frameless"><picture><source srcset="../../public/assets/images/optimized/nexere-erp-dashboard.avif" type="image/avif"><source srcset="../../public/assets/images/optimized/nexere-erp-dashboard.webp" type="image/webp"><img src="../../public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png" alt="Interface centrale de l’ERP Nexére en cours de développement montrant les KPI financiers en DZD, le suivi des stocks, la qualité, les RH et les ventes" width="1906" height="1066" decoding="async"></picture></div>
+          <div class="case-carousel-slide is-next-slide" data-slide-label="03 Console ERP" data-slide-caption="Vue centrale de Nexére (version en développement) : indicateurs qualité et KPIs opérationnels, état des stocks, ventes mensuelles et journal d’activité.">
+            <div class="frame-viewport case-media-frameless"><picture><source srcset="../../public/assets/images/optimized/nexere-erp-dashboard.avif" type="image/avif"><source srcset="../../public/assets/images/optimized/nexere-erp-dashboard.webp" type="image/webp"><img src="../../public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png" alt="Interface centrale de l’ERP Nexére en cours de développement montrant les indicateurs qualité, le suivi des stocks, les RH, les ventes et la GMAO" width="1906" height="1066" decoding="async"></picture></div>
           </div>
             </div>
           </div>

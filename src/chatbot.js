@@ -68,11 +68,11 @@ function localKnowledgeReply(query, lang) {
     };
   }
 
-  if (/(nexere|nexére|erp|gmao|dzd|coming soon|qms)/i.test(q)) {
+  if (/(nexere|nexére|erp|gmao|qualit|lims|coming soon|qms)/i.test(q)) {
     const replies = {
-      fr: '**Nexére ERP** (actuellement en développement · Coming Soon) est notre suite ERP modulaire unifiée pour PME et industrie en dinar algérien (DZD).\n\nIl regroupe **7 pôles natifs** (Finance DZD, Stocks, Ventes/Achats, Qualité, GMAO, Rapports et **HRM+ intégré nativement**) : démarrez avec HRM+ aujourd’hui et migrez vers Nexére sans perte de données.',
-      en: '**Nexére ERP** (currently in development · Coming Soon) is our unified modular ERP suite for SMEs and industry in Algerian Dinar (DZD).\n\nIt connects **7 native hubs** (DZD Finance, Inventory, Sales/Purchasing, Quality, CMMS, Reports, and **natively embedded HRM+**) so you can start with HRM+ today and upgrade seamlessly.',
-      ar: '**Nexére ERP** (قيد التطوير · قريباً) هو نظام ERP معياري موحد للمؤسسات والصناعة بالدينار الجزائري (DZD).\n\nيضم **7 أقطاب أصلية** (المالية DZD، المخزون، المبيعات/المشتريات، الجودة، صيانة GMAO، التقارير و**HRM+ مدمج أصلياً**)، مما يتيح لك البدء بـ HRM+ اليوم والترقية لاحقاً دون فقدان البيانات.'
+      fr: '**Nexére ERP** (actuellement en développement · Coming Soon) est notre suite ERP modulaire unifiée pour PME et industrie, centrée sur l’**Assurance Qualité (QMS)** et le pilotage opérationnel.\n\nIl regroupe **7 pôles natifs** (Assurance Qualité, Laboratoire LIMS, Stocks, Ventes/Achats, GMAO, Rapports et **HRM+ intégré nativement**) : démarrez avec HRM+ aujourd’hui et migrez vers Nexére sans perte de données.',
+      en: '**Nexére ERP** (currently in development · Coming Soon) is our unified modular ERP suite for SMEs and industry, centered on **Quality Assurance (QMS)** and operational control.\n\nIt connects **7 native hubs** (Quality Assurance, LIMS Laboratory, Inventory, Sales/Purchasing, CMMS, Reports, and **natively embedded HRM+**) so you can start with HRM+ today and upgrade seamlessly.',
+      ar: '**Nexére ERP** (قيد التطوير · قريباً) هو نظام ERP معياري موحد للمؤسسات والصناعة، يتمحور حول **ضمان الجودة (QMS)** والقيادة التشغيلية.\n\nيضم **7 أقطاب أصلية** (ضمان الجودة، مختبر LIMS، المخزون، المبيعات/المشتريات، صيانة GMAO، التقارير و**HRM+ مدمج أصلياً**)، مما يتيح لك البدء بـ HRM+ اليوم والترقية لاحقاً دون فقدان البيانات.'
     };
     return {
       reply: replies[lang] || replies.fr,

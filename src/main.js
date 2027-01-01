@@ -8,6 +8,9 @@ initChatbot();
 if (document.querySelector('[data-hrm-live-sim]')) {
   import('./hrm-live-simulator.js').then((m) => m.initHrmLiveSimulator()).catch(() => {});
 }
+if (document.querySelector('[data-nexere-diorama]')) {
+  import('./nexere-diorama.js').then((m) => m.initNexereDiorama()).catch(() => {});
+}
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ROOT_PREFIX = document.body?.dataset?.rootPrefix || '.';

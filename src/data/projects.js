@@ -163,28 +163,28 @@ export const PROJECTS = [
     client: 'R&D Softneer',
     sector: 'Distribution, Industrie & Services Techniques',
     summary:
-      'Suite ERP unifiée actuellement en développement actif, articulant pilotage financier en DZD, gestion des stocks, achats/ventes, assurance qualité, ressources humaines et maintenance GMAO.',
+      'Suite ERP unifiée actuellement en développement actif, centrée sur l’assurance qualité (QMS), le laboratoire LIMS, la gestion des stocks, les achats/ventes, les ressources humaines et la maintenance GMAO.',
     context:
       'Les PME industrielles et de distribution utilisent fréquemment des outils séparés pour le stock, la facturation, la qualité et la maintenance des équipements, créant des écarts de pilotage.',
     problem:
-      'Unifier dans une seule interface réactive les flux opérationnels souvent cloisonnés entre comptabilité matière, qualité, RH et maintenance équipements.',
+      'Unifier dans une seule interface réactive les flux opérationnels souvent cloisonnés entre gestion des stocks, qualité, RH et maintenance équipements.',
     solution:
-      'Conception d’une console ERP modulaire centrée sur les flux en dinar algérien (DZD), intégrant 7 pôles natifs reliés à une base de données unique — avec HRM+ directement embarqué comme module RH & Paie pour offrir une migration directe aux clients équipés de HRM+.',
+      'Conception d’une console ERP modulaire centrée sur la qualité (QMS) et le pilotage opérationnel, intégrant 7 pôles natifs reliés à une base de données unique — avec HRM+ directement embarqué comme module RH & Paie pour offrir une migration directe aux clients équipés de HRM+.',
     challenge:
-      'Maintenir une interface rapide et lisible tout en regroupant des indicateurs financiers, logistiques, qualité et GMAO.',
+      'Maintenir une interface rapide et lisible tout en regroupant des indicateurs qualité, logistiques, RH et GMAO.',
     result:
       'Noyau d’interface et tableau de bord consolidé opérationnels en environnement de développement actif, garantissant une continuité native entre HRM+ et Nexére ERP.',
     metrics: [
       { label: 'Pôles applicatifs', value: '7 modules ERP natifs' },
-      { label: 'Devise native', value: 'DZD (Dinar algérien)' },
+      { label: 'Pôle central', value: 'Qualité & Conformité QMS' },
       { label: 'Statut actuel', value: 'En développement' }
     ],
     highlights: [
       'Module RH nativement propulsé par HRM+ : si vous utilisez déjà HRM+, vos dossiers salariés, pointages et historiques de paie migrent sans effort vers Nexére',
-      'Pilotage consolidé en DZD : chiffre d’affaires mensuel, commandes en attente et projets actifs',
+      'Pilotage consolidé & LIMS : indicateurs qualité en temps réel, suivi des analyses laboratoire, commandes en attente et alertes stocks',
       'Module Assurance Qualité (taux de défauts, audits validés), Stocks avec seuils d’alerte, Ventes/Achats et Maintenance GMAO'
     ],
-    techTags: ['ERP', 'DZD', 'Stocks', 'Qualité', 'GMAO', 'En développement'],
+    techTags: ['ERP', 'Qualité QMS', 'LIMS', 'Stocks', 'GMAO', 'En développement'],
     solutionTarget: 'erp',
     brandBadge: './public/assets/images/optimized/nexere-logo.png',
     media: [
@@ -223,8 +223,8 @@ export const PROJECTS = [
         width: 1906,
         height: 1066,
         urlLabel: 'app.nexere.dz/dashboard',
-        caption: 'Vue centrale de Nexére (version en développement) : indicateurs KPI en DZD, état des stocks, qualité, ventes mensuelles et journal d’activité.',
-        alt: 'Interface centrale de l’ERP Nexére en cours de développement montrant les KPI financiers en DZD, le suivi des stocks, la qualité, les RH et les ventes'
+        caption: 'Vue centrale de Nexére (version en développement) : indicateurs qualité et KPIs opérationnels, état des stocks, ventes mensuelles et journal d’activité.',
+        alt: 'Interface centrale de l’ERP Nexére en cours de développement montrant les indicateurs qualité, le suivi des stocks, les RH, les ventes et la GMAO'
       }
     ]
   },

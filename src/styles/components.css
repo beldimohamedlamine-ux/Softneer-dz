@@ -680,7 +680,7 @@
 .stepper-card {
   position: relative;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 16px 18px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
@@ -900,7 +900,7 @@
 
 /* Thumbnail Strip */
 .thumb-tile {
-  text-align: left;
+  text-align: start;
   padding: 8px 8px 12px;
   background: var(--white);
   border: 0;
@@ -1261,7 +1261,7 @@
 /* Concentric Interactive Project Cards (Realisations Page) */
 .project-card {
   width: 100%;
-  text-align: left;
+  text-align: start;
   background: var(--white);
   border: 0;
   border-radius: var(--radius-bento);
@@ -1500,7 +1500,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -2095,7 +2095,7 @@
 
 .iso-layer-btn {
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 14px 16px;
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.03);
@@ -2188,7 +2188,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   color: var(--white);
   background-color: rgba(15, 23, 42, 0.86);
@@ -2982,7 +2982,7 @@
 .sites-types-table {
   width: 100%;
   border-collapse: collapse;
-  text-align: left;
+  text-align: start;
 }
 
 .sites-types-table thead th {
@@ -3211,7 +3211,7 @@
 
 .site-example-card {
   width: 100%;
-  text-align: left;
+  text-align: start;
   background: var(--white);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -6601,7 +6601,7 @@ html[dir="rtl"] .softneer-chat-panel {
 }
 
 .contact-copy-mini {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -6673,5 +6673,399 @@ html[dir="rtl"] .softneer-chat-panel {
 
   .contact-info-item {
     flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   Nexére ERP Dark-Mode 3D Campus Diorama (Qalyza-Grade Isometric Maquette)
+   ========================================================================== */
+.nexere-diorama-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 62% at 68% 52%, rgba(45, 212, 191, 0.11) 0%, rgba(14, 116, 144, 0.06) 45%, transparent 75%),
+    radial-gradient(ellipse 45% 50% at 22% 78%, rgba(20, 83, 68, 0.16) 0%, transparent 70%),
+    linear-gradient(160deg, #060E16 0%, #091520 55%, #07111B 100%);
+  margin-top: calc(-1 * var(--header-total-offset));
+  padding-top: calc(var(--header-total-offset) + var(--space-8));
+  padding-bottom: var(--space-8);
+  color: var(--white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[dir="rtl"] .nexere-diorama-section {
+  background:
+    radial-gradient(ellipse 52% 62% at 32% 52%, rgba(45, 212, 191, 0.11) 0%, rgba(14, 116, 144, 0.06) 45%, transparent 75%),
+    radial-gradient(ellipse 45% 50% at 78% 78%, rgba(20, 83, 68, 0.16) 0%, transparent 70%),
+    linear-gradient(160deg, #060E16 0%, #091520 55%, #07111B 100%);
+}
+
+.nexere-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .nexere-hero-grid {
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+    grid-template-columns: minmax(21rem, 40%) minmax(0, 60%);
+    gap: var(--space-4);
+    min-height: clamp(32rem, 70vh, 41rem);
+  }
+}
+
+.nexere-hero-copy {
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nexere-hero-h1 {
+  color: #F8FAFC;
+  font-size: clamp(2.25rem, 4.1vw, 3.65rem);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
+  margin-bottom: var(--space-3);
+}
+
+.nexere-hero-lead {
+  color: #34D399;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-4);
+}
+
+.nexere-hero-desc {
+  color: #94A3B8;
+  font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+  line-height: 1.65;
+  max-width: 31rem;
+  margin-bottom: var(--space-6);
+}
+
+.nexere-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.nexere-browse-btn {
+  background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(94, 234, 212, 0.32);
+  border-radius: 14px;
+  padding: 0.78rem 1.45rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -10px rgba(13, 148, 136, 0.55);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.nexere-browse-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.nexere-ghost-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 0.78rem 1.3rem;
+  font-weight: 600;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.nexere-ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.nexere-drag-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748B;
+  font-size: 0.8125rem;
+}
+
+.nexere-drag-hint svg {
+  flex-shrink: 0;
+  color: #94A3B8;
+}
+
+.nexere-diorama-wrap {
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .nexere-diorama-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: 1;
+    pointer-events: auto;
+  }
+
+  /* Break out of .nexere-hero-grid relative box so canvas spans full .nexere-diorama-section */
+  .container.nexere-hero-grid {
+    position: static;
+  }
+}
+
+.nexere-diorama-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(24rem, 62vh, 39rem);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+@media (min-width: 1024px) {
+  .nexere-diorama-stage {
+    height: 100%;
+  }
+}
+
+.nexere-diorama-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.nexere-diorama-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nexere-diorama-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.nexere-label-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 240ms ease;
+}
+
+.nexere-label-pin.is-dimmed {
+  opacity: 0.48;
+  pointer-events: auto;
+}
+
+.nexere-label-pin.is-active {
+  z-index: 20;
+}
+
+.nexere-label-popup {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: min(21.5rem, calc(100vw - 2rem));
+  text-align: start;
+  padding: 0.62rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(11, 19, 30, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--pin-accent, #5EEAD4) 55%, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.72);
+  color: #F1F5F9;
+}
+
+.nexere-label-pin.is-active .nexere-label-pill {
+  display: none;
+}
+
+.nexere-label-pin.is-active .nexere-label-popup {
+  display: flex;
+}
+
+.nexere-popup-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.nexere-popup-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.nexere-popup-sep {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 0.75rem;
+}
+
+.nexere-popup-tag {
+  font-size: 0.72rem;
+  color: var(--pin-accent, #5EEAD4);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.nexere-popup-close {
+  margin-inline-start: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.nexere-popup-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.nexere-popup-desc {
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: #CBD5E1;
+  margin: 0;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .nexere-label-pin {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nexere-label-pin.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nexere-label-pin.is-active .nexere-label-stem {
+    display: none;
+  }
+}
+
+.nexere-label-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(13, 21, 32, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+  color: #F1F5F9;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.nexere-label-pin:hover .nexere-label-pill,
+.nexere-label-pin.is-active .nexere-label-pill {
+  transform: translateY(-2px);
+  border-color: rgba(94, 234, 212, 0.65);
+  background: rgba(15, 26, 40, 0.96);
+}
+
+.nexere-label-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nexere-label-stem {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.nexere-pole-bar {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--space-4);
+}
+
+.nexere-pole-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.nexere-pole-btn:hover,
+.nexere-pole-btn.is-active {
+  border-color: rgba(94, 234, 212, 0.55);
+  background: rgba(45, 212, 191, 0.13);
+  color: var(--white);
+}
+
+.nexere-pole-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+body.page-nexere-bg .page-hero.hrm-video-hero.hrm-video-hero--below {
+  margin-top: 0;
+  padding-top: var(--space-10);
+}
+
+@media (max-width: 1023px) {
+  .nexere-diorama-stage {
+    height: clamp(19rem, 48vh, 27rem);
   }
 }

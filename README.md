@@ -4,7 +4,7 @@ Site web vitrine corporate et catalogue de solutions logicielles de **Softneer**
 
 ## Aperçu des solutions présentées
 - **HRM+ (En production) :** SIRH industriel conforme à la réglementation algérienne (Loi 90-11, Art. 154 & 156 certifiés SHA-256 / UTC / QR Code, déclarations CNAS G29 / 301 bis, pointage biométrique, paie automatisée).
-- **Nexére (En développement) :** Suite ERP modulaire PME & Industrie (pilotage KPI en DZD, gestion des stocks, assurance qualité, ventes/achats, RH et maintenance GMAO).
+- **Nexére (En développement) :** Suite ERP modulaire PME & Industrie (assurance qualité QMS, laboratoire LIMS, gestion des stocks, ventes/achats, RH et maintenance GMAO).
 - **Réalisations clients :** PMQ Services (métrologie & simulateur thermique interactif), CAB.EX Certification Algeria (portail ISO), AHF Consulting (conseil & catalogue 9 normes QHSE).
 
 ## Lancement rapide en local
